@@ -70,7 +70,6 @@ namespace BukSim.Core
     {
         public const double Deg2Rad = Math.PI / 180.0;
         public const double Rad2Deg = 180.0 / Math.PI;
-        public const double G = 9.80665;
 
         public static double Clamp(double v, double lo, double hi) => v < lo ? lo : v > hi ? hi : v;
         public static double Clamp01(double v) => Clamp(v, 0, 1);
@@ -97,9 +96,6 @@ namespace BukSim.Core
             double d = DeltaAngle(want, cur);
             return Math.Abs(d) <= step ? Wrap360(want) : Wrap360(cur + Math.Sign(d) * step);
         }
-
-        public static double Db(double linear) => 10.0 * Math.Log10(Math.Max(linear, 1e-30));
-        public static double FromDb(double db) => Math.Pow(10.0, db / 10.0);
     }
 
     /// <summary>Власний генератор: однаковий результат з однаковим зерном на всіх платформах.</summary>
@@ -133,20 +129,5 @@ namespace BukSim.Core
         }
 
         public Vec3 GaussVec(double sigma) => new Vec3(Gauss(sigma), Gauss(sigma), Gauss(sigma));
-    }
-
-    /// <summary>Стандартна атмосфера до 25 км.</summary>
-    public static class Atmosphere
-    {
-        public static double Temperature(double h) => h < 11000 ? 288.15 - 0.0065 * Math.Max(h, 0) : 216.65;
-
-        public static double Density(double h)
-        {
-            h = Math.Max(h, 0);
-            if (h < 11000) return 1.225 * Math.Pow(1 - 2.25577e-5 * h, 4.25588);
-            return 0.36391 * Math.Exp(-(h - 11000) / 6341.6);
-        }
-
-        public static double SpeedOfSound(double h) => Math.Sqrt(1.4 * 287.05 * Temperature(h));
     }
 }

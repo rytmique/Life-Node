@@ -4,13 +4,10 @@ namespace BukSim.Core
 {
     /// <summary>
     /// Рельєф степу: пологі пагорби, балки, майданчик позиції на висотці.
-    /// Той самий рельєф бачить і радар (затінення), і очі гравця (меш).
+    /// Однаковий для логіки (висота польоту) і для меша, який бачить гравець.
     /// </summary>
     public sealed class TerrainField
     {
-        /// <summary>Радіус Землі з урахуванням рефракції радіохвиль (4/3).</summary>
-        public const double RadarEarthRadius = 6371000.0 * 4.0 / 3.0;
-
         private readonly int seed;
         private readonly double siteHeight;
 
@@ -82,27 +79,5 @@ namespace BukSim.Core
 
         /// <summary>Висота точки над локальною поверхнею.</summary>
         public double Agl(Vec3 p) => p.y - Height(p.x, p.z);
-
-        /// <summary>
-        /// Чи бачить радар точку: рельєф плюс кривина Землі.
-        /// Повертає запас кута над найвищою перешкодою, градуси (від'ємне = закрито).
-        /// </summary>
-        public double MaskClearance(Vec3 antenna, Vec3 target)
-        {
-            Vec3 d = target - antenna;
-            double range = d.Horizontal;
-            if (range < 50) return 10;
-            double targetTan = (d.y - range * range / (2 * RadarEarthRadius)) / range;
-            double ux = d.x / range, uz = d.z / range, worst = -1;
-            double step = 90;
-            for (double s = 250; s < range - 60; s += step)
-            {
-                double h = Height(antenna.x + ux * s, antenna.z + uz * s) - s * s / (2 * RadarEarthRadius);
-                double tan = (h - antenna.y) / s;
-                if (tan > worst) worst = tan;
-                step = Math.Min(90 + s * 0.02, 600);
-            }
-            return (targetTan - worst) * MathEx.Rad2Deg;
-        }
     }
 }
