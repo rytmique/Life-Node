@@ -7,6 +7,7 @@ Shader "BukSim/Terrain"
         _Soil ("Ґрунт", 2D) = "gray" {}
         _TileSize ("Плитка полів, м", Float) = 16000
         _City ("Місто: x, z, радіус", Vector) = (1200, -9600, 900, 0)
+        _Hole ("Виріз: x0, z0, x1, z1", Vector) = (1, 1, -1, -1)
         _Plant ("ТЕЦ: x, z, радіус", Vector) = (-5200, -5400, 230, 0)
     }
     SubShader
@@ -18,7 +19,7 @@ Shader "BukSim/Terrain"
         #include "BukCommon.hlsl"
 
         CBUFFER_START(UnityPerMaterial)
-        float4 _City, _Plant;
+        float4 _City, _Plant, _Hole;
         float _TileSize;
         CBUFFER_END
 
@@ -34,16 +35,17 @@ Shader "BukSim/Terrain"
         void BukSurface(float3 posWS, float3 nrmWS, float3 posOS, float3 nrmOS, float2 uv, inout BukSurf s)
         {
             float2 p = posWS.xz;
+            clip(p.x > _Hole.x && p.x < _Hole.z && p.y > _Hole.y && p.y < _Hole.w ? -1 : 1);
             float dist = distance(posWS, _WorldSpaceCameraPos);
             float4 n1 = SAMPLE_TEXTURE2D(_BukNoise, sampler_BukNoise, p / 2300), n2 = SAMPLE_TEXTURE2D(_BukNoise, sampler_BukNoise, p / 61);
             float3 c = SAMPLE_TEXTURE2D(_Fields, sampler_Fields, FieldUV(p)).rgb;
             float luma = dot(c, float3(0.3, 0.6, 0.1));
-            c = lerp(luma.xxx, c, 0.78) * float3(0.94, 0.9, 0.84);
+            c = lerp(luma.xxx, c, 0.78) * float3(0.66, 0.63, 0.58);
             c *= 0.82 + 0.36 * n1.r;
 
             // біля позиції трава, сам майданчик розбитий гусеницями
             float r = length(p), site = smoothstep(420, 260, r + (n1.g - 0.5) * 160);
-            c = lerp(c, lerp(float3(0.16, 0.185, 0.075), float3(0.27, 0.25, 0.115), n2.r), site);
+            c = lerp(c, lerp(float3(0.056, 0.074, 0.025), float3(0.118, 0.116, 0.046), n2.r), site);
             float bare = smoothstep(17, 9, r + (n2.g - 0.5) * 14);
             float2 tr = float2(p.x * 0.96 + p.y * 0.28, 0);
             bare = max(bare, smoothstep(0.55, 0.3, abs(abs(tr.x + sin(p.y * 0.021) * 9) - 1.34)) * step(p.y, 2) * smoothstep(240, 200, -p.y) * 0.85);
@@ -58,7 +60,7 @@ Shader "BukSim/Terrain"
             float4 g1 = SAMPLE_TEXTURE2D(_Grass, sampler_Grass, p / 2.6), g2 = SAMPLE_TEXTURE2D(_Grass, sampler_Grass, p / 17.0);
             float4 e1 = SAMPLE_TEXTURE2D(_Soil, sampler_Soil, p / 2.1), e2 = SAMPLE_TEXTURE2D(_Soil, sampler_Soil, p / 13.0);
             float4 d1 = lerp(g1, e1, brown), d2 = lerp(g2, e2, brown);
-            c = lerp(c, lerp(float3(0.15, 0.115, 0.08), float3(0.24, 0.19, 0.135), e2.b), bare);
+            c = lerp(c, lerp(float3(0.05, 0.037, 0.025), float3(0.112, 0.085, 0.056), e2.b), bare);
             c *= lerp(1, 0.35 + d1.b * 1.35, near1 * 0.9) * lerp(1, 0.55 + d2.b * 0.95, near2 * 0.8);
             float2 bump = (d1.xy * 2 - 1) * near1 * 0.9 + (d2.xy * 2 - 1) * near2 * 0.5;
 

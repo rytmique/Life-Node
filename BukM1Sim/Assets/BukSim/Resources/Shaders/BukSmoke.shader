@@ -44,7 +44,7 @@ Shader "BukSim/Smoke"
             {
                 float4 t = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv);
                 float a = t.a * i.color.a * _Tint.a * saturate((distance(i.positionWS, _WorldSpaceCameraPos) - 0.6) * 0.5);
-                float3 nv = normalize(float3(t.rg * 2 - 1, 0.35 + t.b));
+                float3 nv = normalize(float3((t.rg * 2 - 1) * 0.7, 0.45 + t.b));
                 float3 n = normalize(mul(transpose((float3x3)UNITY_MATRIX_V), nv));
                 float3 v = normalize(_WorldSpaceCameraPos - i.positionWS), al = i.color.rgb * _Tint.rgb;
                 float wrap = saturate(dot(n, _BukSunDir.xyz) * 0.55 + 0.45), back = pow(saturate(dot(-v, _BukSunDir.xyz)), 5) * (1 - t.b * 0.6);

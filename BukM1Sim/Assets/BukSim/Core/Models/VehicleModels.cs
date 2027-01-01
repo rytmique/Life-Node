@@ -118,7 +118,7 @@ namespace BukSim.Core
         {
             var k = new MeshKit();
             k.Use(Mat.DarkMetal); k.Cyl(0, 0.04, 0, 0, 0.14, 0, 1.28, 1.28, 40);
-            k.Use(Mat.Camo);
+            k.Use(Mat.CamoUpper);
             // нижня платформа і бокові апаратні відсіки
             k.Extrude(-1.38, 1.38, -2.35, 0.14, 1.0, 0.14, 1.15, 0.3, 1.1, 0.52, -2.45, 0.52);
             foreach (int s in new[] { -1, 1 })
@@ -130,33 +130,33 @@ namespace BukSim.Core
                     double z = -1.72 + i * 0.96;
                     k.Box(s * 1.432, 0.83, z, 0.03, 0.5, 0.84, 0.012);
                     k.Use(Mat.DarkMetal); foreach (double q in new[] { -0.3, 0.3 }) k.Box(s * 1.452, 0.83, z + q, 0.016, 0.12, 0.035, 0.004);
-                    k.Use(Mat.Camo); k.Box(s * 1.13, 1.17, z, 0.42, 0.025, 0.7, 0.008);
+                    k.Use(Mat.CamoUpper); k.Box(s * 1.13, 1.17, z, 0.42, 0.025, 0.7, 0.008);
                 }
                 // поручні
-                k.Use(Mat.DarkMetal); k.Tube(0.014, 6, s * 1.3, 1.16, -1.9, s * 1.3, 1.28, -1.9, s * 1.3, 1.28, -0.9, s * 1.3, 1.16, -0.9); k.Use(Mat.Camo);
+                k.Use(Mat.DarkMetal); k.Tube(0.014, 6, s * 1.3, 1.16, -1.9, s * 1.3, 1.28, -1.9, s * 1.3, 1.28, -0.9, s * 1.3, 1.16, -0.9); k.Use(Mat.CamoUpper);
                 // опори стріли
                 k.Extrude(Math.Min(s * 0.62, s * 0.78), Math.Max(s * 0.62, s * 0.78), -2.25, 0.5, -1.05, 0.5, -1.42, 1.3, -1.78, 1.3);
-                k.Use(Mat.Metal); k.Cyl(s * 0.6, 1.23, -1.6, s * 0.84, 1.23, -1.6, 0.1, 0.1, 18); k.Use(Mat.Camo);
+                k.Use(Mat.Metal); k.Cyl(s * 0.6, 1.23, -1.6, s * 0.84, 1.23, -1.6, 0.1, 0.1, 18); k.Use(Mat.CamoUpper);
             }
             // корпус антени: широкий круглий «лоб» під світлим обтікачем
-            k.Use(Mat.Camo);
+            k.Use(Mat.CamoUpper);
             k.Loft(36, new[] { -1.0, 0, 0.72, 0.76, 0.36, 4.5 }, new[] { -0.5, 0, 0.8, 0.84, 0.46, 4.2 }, new[] { 0.7, 0, 0.84, 0.86, 0.5, 3.6 }, new[] { 1.28, 0, 0.84, 0.86, 0.52, 3.2 });
             k.Use(Mat.DarkMetal);
             k.Loft(36, new[] { 1.26, 0, 0.84, 0.885, 0.545, 3.2 }, new[] { 1.34, 0, 0.84, 0.885, 0.545, 3.2 });
             k.Use(Mat.Radome);
             k.Loft(36, new[] { 1.33, 0, 0.84, 0.86, 0.52, 3.1 }, new[] { 1.62, 0, 0.84, 0.85, 0.51, 2.9 }, new[] { 1.86, 0, 0.84, 0.79, 0.465, 2.6 }, new[] { 2.03, 0, 0.84, 0.64, 0.37, 2.35 }, new[] { 2.12, 0, 0.84, 0.42, 0.24, 2.15 }, new[] { 2.16, 0, 0.84, 0.16, 0.09, 2 }, new[] { 2.165, 0, 0.84, 0.01, 0.01, 2 });
             // планка запитувача над обтікачем
-            k.Use(Mat.Camo); k.Box(0, 1.46, 1.02, 1.5, 0.1, 0.14, 0.02); foreach (int s in new[] { -1, 1 }) k.Box(s * 0.5, 1.39, 1.02, 0.06, 0.1, 0.08);
+            k.Use(Mat.CamoUpper); k.Box(0, 1.46, 1.02, 1.5, 0.1, 0.14, 0.02); foreach (int s in new[] { -1, 1 }) k.Box(s * 0.5, 1.39, 1.02, 0.06, 0.1, 0.08);
             k.Use(Mat.Radome); k.Box(0, 1.46, 1.096, 1.44, 0.075, 0.02, 0.005);
             // телекамера зліва, оптичний прилад командира справа
-            k.Use(Mat.Camo); k.Box(-1.08, 1.3, 0.3, 0.34, 0.3, 0.52, 0.03); k.Cyl(-1.08, 1.3, 0.55, -1.08, 1.3, 0.66, 0.12, 0.13, 20);
+            k.Use(Mat.CamoUpper); k.Box(-1.08, 1.3, 0.3, 0.34, 0.3, 0.52, 0.03); k.Cyl(-1.08, 1.3, 0.55, -1.08, 1.3, 0.66, 0.12, 0.13, 20);
             k.Use(Mat.Glass); k.Cyl(-1.08, 1.3, 0.655, -1.08, 1.3, 0.668, 0.11, 0.1, 20);
-            k.Use(Mat.Camo); k.Cyl(1.08, 1.16, 0.1, 1.08, 1.27, 0.1, 0.27, 0.25, 24); k.Cyl(1.08, 1.27, 0.1, 1.08, 1.31, 0.1, 0.23, 0.18, 24);
+            k.Use(Mat.CamoUpper); k.Cyl(1.08, 1.16, 0.1, 1.08, 1.27, 0.1, 0.27, 0.25, 24); k.Cyl(1.08, 1.27, 0.1, 1.08, 1.31, 0.1, 0.23, 0.18, 24);
             k.Use(Mat.Glass); for (int i = 0; i < 5; i++) { k.Push(Xf.Move(1.08, 1.22, 0.1) * Xf.RotY(-70 + i * 35)); k.Box(0, 0, 0.265, 0.12, 0.05, 0.02, 0.003); k.Pop(); }
             // антени зв'язку
             k.Use(Mat.DarkMetal); k.Cyl(1.25, 1.16, -2.0, 1.25, 1.34, -2.0, 0.035, 0.03, 10); k.Cyl(1.25, 1.34, -2.0, 1.25, 3.3, -2.0, 0.011, 0.005, 6);
             // задній лист, драбинка, кабелі
-            k.Use(Mat.Camo); k.Box(0, 0.78, -2.3, 1.2, 0.5, 0.12, 0.02);
+            k.Use(Mat.CamoUpper); k.Box(0, 0.78, -2.3, 1.2, 0.5, 0.12, 0.02);
             k.Use(Mat.Cable); k.Tube(0.022, 7, 0.4, 0.95, -2.2, 0.42, 1.12, -2.05, 0.4, 1.2, -1.75); k.Tube(0.022, 7, 0.5, 0.95, -2.2, 0.52, 1.1, -2.05, 0.5, 1.2, -1.75); k.Tube(0.022, 7, -0.45, 0.95, -2.2, -0.47, 1.1, -2.05, -0.45, 1.2, -1.75);
             k.Use(Mat.Metal); k.Cyl(0, 0.66, -0.7, 0, 1.13, -0.95, 0.07, 0.07, 14);
             return k.M;
@@ -165,12 +165,12 @@ namespace BukSim.Core
         /// <summary>Стріла з напрямними. Початок координат на осі підйому.</summary>
         public static MeshData TelarArm()
         {
-            var k = new MeshKit().Use(Mat.Camo);
+            var k = new MeshKit().Use(Mat.CamoUpper);
             k.Cyl(-0.62, 0, 0, 0.62, 0, 0, 0.1, 0.1, 18);
             foreach (double x in new[] { -0.93, -0.31, 0.31, 0.93 })
             {
                 k.Extrude(x - 0.055, x + 0.055, -0.95, 0.0, 2.55, 0.0, 2.75, 0.07, 2.75, 0.12, -1.0, 0.12);
-                k.Use(Mat.Metal); k.Box(x, 0.135, 0.9, 0.05, 0.03, 3.6, 0.006); k.Use(Mat.Camo);
+                k.Use(Mat.Metal); k.Box(x, 0.135, 0.9, 0.05, 0.03, 3.6, 0.006); k.Use(Mat.CamoUpper);
                 k.Box(x, 0.1, -0.85, 0.16, 0.2, 0.22, 0.02); k.Box(x, 0.1, 2.2, 0.14, 0.14, 0.16, 0.02);
             }
             foreach (double z in new[] { -0.7, 0.25, 1.3, 2.35 }) k.Box(0, -0.03, z, 2.0, 0.11, 0.16, 0.02);
@@ -204,20 +204,16 @@ namespace BukSim.Core
             var k = new MeshKit();
             // обвалування підковою
             k.Use(Mat.Soil);
-            int n = 44; Vec3 pa = Vec3.Zero, pb = Vec3.Zero, pc = Vec3.Zero, pd = Vec3.Zero;
-            for (int i = 0; i <= n; i++)
+            const int nu = 120, nv = 14;
+            double[] pr = { 6.9, 7.3, 7.7, 8.1, 8.45, 8.75, 9.05, 9.35, 9.7, 10.1, 10.6, 11.2, 11.9, 12.6, 13.3 };
+            double[] ph = { -0.12, 0.22, 0.58, 0.92, 1.18, 1.32, 1.38, 1.36, 1.24, 1.04, 0.78, 0.48, 0.22, 0.02, -0.14 };
+            k.Grid(nu, nv, (i, j) =>
             {
-                double a = MathEx.Lerp(215, 505, i / (double)n) * MathEx.Deg2Rad, end = Math.Min(1, Math.Min(i, n - i) / 5.0);
-                double wob = 0.18 * Math.Sin(i * 1.7) + 0.12 * Math.Sin(i * 3.1), h = (1.35 + wob) * end;
-                Vec3 dir = new Vec3(Math.Sin(a), 0, Math.Cos(a));
-                Vec3 qa = dir * (7.2 + wob * 0.5), qb = dir * (8.9 + wob) + Vec3.Up * h, qc = dir * (9.7 + wob) + Vec3.Up * h * 0.96, qd = dir * (12.4 + wob * 2);
-                qa.y = qd.y = -0.1;
-                if (i > 0)
-                {
-                    Strip(k, pa, pb, qa, qb, i); Strip(k, pb, pc, qb, qc, i); Strip(k, pc, pd, qc, qd, i);
-                }
-                pa = qa; pb = qb; pc = qc; pd = qd;
-            }
+                double t = i / (double)nu, a = MathEx.Lerp(214, 506, t) * MathEx.Deg2Rad, end = MathEx.Smooth(0, 0.09, Math.Min(t, 1 - t));
+                double bump = 0.16 * Math.Sin(i * 0.61 + j * 0.3) + 0.09 * Math.Sin(i * 1.43 - j * 1.1) + 0.07 * Math.Sin(i * 2.7 + j * 2.3);
+                double r = pr[j] + 0.3 * Math.Sin(i * 0.33), h = ph[j] <= 0 ? ph[j] : ph[j] * (1 + bump) * end - (1 - end) * 0.12;
+                return new Vec3(Math.Sin(a) * r, h, Math.Cos(a) * r);
+            }, 40, 4);
             // ящики, бочки, намет
             k.Use(Mat.Wood);
             var rng = new Rng(3);
@@ -226,12 +222,6 @@ namespace BukSim.Core
             k.Use(Mat.Canvas); k.Push(Xf.Move(-10.5, 0, -14.5) * Xf.RotY(24));
             k.Extrude(-3.2, 3.2, -2.1, 0, 2.1, 0, 2.1, 1.35, 0, 2.55, -2.1, 1.35); k.Pop();
             return k.M;
-        }
-
-        private static void Strip(MeshKit k, Vec3 a, Vec3 b, Vec3 c, Vec3 d, int i)
-        {
-            Vec3 n = Vec3.Cross(b - a, c - a); if (n.y < 0) n = -n;
-            k.Quad(a, b, d, c, n.Normalized, i * 0.7, 0, i * 0.7 + 0.7, 1);
         }
 
         // ---------- інші машини ----------
@@ -252,7 +242,7 @@ namespace BukSim.Core
         /// <summary>Антена «Купола», обертається. Початок координат на осі обертання.</summary>
         public static MeshData KupolAntenna()
         {
-            var k = new MeshKit().Use(Mat.Camo);
+            var k = new MeshKit().Use(Mat.CamoUpper);
             k.Cyl(0, 0, 0, 0, 1.15, 0, 0.34, 0.28, 22); k.Box(0, 1.2, 0.05, 1.5, 0.3, 0.5, 0.04);
             k.Push(Xf.Move(0, 1.35, 0.35) * Xf.RotX(-9));
             k.Box(0, 1.95, 0, 2.3, 3.9, 0.14, 0.03);
@@ -260,7 +250,7 @@ namespace BukSim.Core
             for (int i = 0; i < 46; i++) k.Box(0, 0.12 + i * 0.0815, 0.09, 2.16, 0.045, 0.05, 0.006);
             k.Use(Mat.DarkMetal); foreach (int s in new[] { -1, 1 }) { k.Box(s * 1.12, 1.95, 0.05, 0.08, 3.9, 0.2, 0.01); k.Tube(0.04, 8, s * 0.9, 3.2, -0.07, s * 0.55, 1.2, -0.62, s * 0.55, -0.1, -0.3); }
             for (int i = 0; i < 6; i++) k.Box(0, 0.35 + i * 0.64, -0.1, 2.1, 0.06, 0.08, 0.01);
-            k.Use(Mat.Camo); k.Box(0, 4.05, 0.02, 2.5, 0.22, 0.2, 0.03); k.Use(Mat.Radome); k.Box(0, 4.05, 0.13, 2.42, 0.15, 0.03, 0.005);
+            k.Use(Mat.CamoUpper); k.Box(0, 4.05, 0.02, 2.5, 0.22, 0.2, 0.03); k.Use(Mat.Radome); k.Box(0, 4.05, 0.13, 2.42, 0.15, 0.03, 0.005);
             k.Pop();
             return k.M;
         }

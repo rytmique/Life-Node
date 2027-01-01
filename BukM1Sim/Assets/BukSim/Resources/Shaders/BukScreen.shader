@@ -55,17 +55,19 @@ Shader "BukSim/Screen"
                     // стара телекамера: сіре, зерно, легка тягнучка рядків
                     float2 q = float2(uv.x + (Rand(float2(floor(uv.y * 240), 3)) - 0.5) * 0.0025, 1 - uv.y);
                     float3 s = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, q, 0).rgb;
-                    float g = dot(s, float3(0.35, 0.5, 0.15)); g = g / (g + 0.4) * 1.35;
+                    float g = dot(s, float3(0.35, 0.5, 0.15)); float ref = max(dot(_BukSkyHor.rgb, float3(0.35, 0.5, 0.15)), 0.02); // автояскравість від неба
+                    g = pow(saturate(g / (ref * 1.7)), 1.5) * 0.85;
                     g += (Rand(floor(uv * 420)) - 0.5) * 0.09;
                     col = max(g, 0) * float3(0.86, 0.96, 1) * 0.8 + SAMPLE_TEXTURE2D(_Overlay, sampler_Overlay, uv).r * float3(1, 0.97, 0.88);
                 }
                 else
                 {
                     float s = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv).r, halo = 0;
+                    s = s * sqrt(s);
                     [unroll] for (int k = 0; k < 8; k++)
                     {
                         float a = k * 0.7854; float2 o = float2(cos(a), sin(a)) * (k % 2 ? 0.0075 : 0.0035);
-                        halo += SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, uv + o, 0).r;
+                        float q = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, uv + o, 0).r; halo += q * q;
                     }
                     col = _Phosphor.rgb * (s * 1.25 + halo * 0.055 + 0.012) + saturate(s - 0.7) * 0.9;
                     col *= 0.96 + 0.04 * Rand(floor(uv * 300));
@@ -76,7 +78,7 @@ Shader "BukSim/Screen"
                 // скло: відблиск плафонів
                 float3 v = normalize(_WorldSpaceCameraPos - i.positionWS), n = normalize(i.normalWS);
                 float3 glass = 0.004 * _BukLampCol.rgb;
-                [unroll] for (int j = 0; j < 2; j++) glass += BukPoint(_BukLampPos[j], _BukLampCol.rgb, i.positionWS, n, v, 0.006, 0.045, 0.28);
+                [unroll] for (int j = 0; j < 2; j++) glass += BukPoint(_BukLampPos[j], _BukLampCol.rgb, i.positionWS, n, v, 0.004, 0.02, 0.34);
                 return float4(col + glass, 1);
             }
             ENDHLSL

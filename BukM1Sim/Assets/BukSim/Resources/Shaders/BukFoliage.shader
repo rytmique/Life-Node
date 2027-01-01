@@ -40,11 +40,12 @@ Shader "BukSim/Foliage"
             float2 q = float2((uv.x * 0.98 + 0.01 + floor(h * _Variants)) / _Variants, uv.y);
             float4 t = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, q);
             clip(t.a - _Cutoff);
-            s.albedo = t.rgb * _Tint.rgb * lerp(float3(0.8, 0.86, 0.78), float3(1.18, 1.08, 0.88), frac(h * 7.3));
+            s.albedo = t.rgb * _Tint.rgb * lerp(float3(0.62, 0.72, 0.6), float3(1.1, 0.98, 0.74), frac(h * 7.3));
             // листя освітлюється як куля, а не як картонка
-            s.normal = normalize(float3(posOS.x * 0.16, 0.75, posOS.z * 0.16) + nrmWS * 0.35);
-            s.occlusion = 0.45 + 0.55 * uv.y;
-            s.translucency = 0.35;
+            s.normal = normalize(float3(posOS.x * 0.24, 0.5, posOS.z * 0.24) + nrmWS * 0.45);
+            s.occlusion = 0.35 + 0.65 * uv.y;
+            s.albedo *= 0.62 + 0.45 * uv.y;
+            s.translucency = 0.16;
             s.smoothness = 0.12;
         }
 

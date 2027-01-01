@@ -30,8 +30,8 @@ Shader "BukSim/Sky"
             float Cover(float2 uv, float lod)
             {
                 float a = SAMPLE_TEXTURE2D_LOD(_BukClouds, sampler_BukClouds, uv, lod).r;
-                float b = SAMPLE_TEXTURE2D_LOD(_BukClouds, sampler_BukClouds, uv * 3.7 + 0.2, lod).g;
-                return a * 0.76 + b * 0.24;
+                float b = SAMPLE_TEXTURE2D_LOD(_BukClouds, sampler_BukClouds, uv * 2.7 + 0.2, lod).g;
+                return a * 0.82 + b * 0.18;
             }
 
             float4 Frag(V i) : SV_Target
@@ -56,7 +56,7 @@ Shader "BukSim/Sky"
                 {
                     float2 uv = d.xz / (d.y + 0.11) * 0.17 + _BukSky.z * 0.00035;
                     float lod = saturate(0.16 - d.y) * 16, k = Cover(uv, lod), t = lerp(0.72, 0.34, _BukSky.y);
-                    float a = smoothstep(t, t + 0.2, k) * smoothstep(0.005, 0.11, d.y) * saturate(_BukSky.y * 3);
+                    float a = smoothstep(t, t + 0.27, k) * smoothstep(0.005, 0.11, d.y) * saturate(_BukSky.y * 3);
                     float2 toSun = normalize(_BukSunDir.xz + 1e-4) * 0.016;
                     float thick = saturate((Cover(uv + toSun, lod) - t) * 2.6);
                     float3 lit = _BukSunCol.rgb * (0.42 * exp(-thick * 2.2) + 0.5 * pow(saturate(m), 10) * (1 - a * 0.7)) + lerp(_BukSkyHor.rgb, _BukSkyTop.rgb, 0.4) * 0.85;

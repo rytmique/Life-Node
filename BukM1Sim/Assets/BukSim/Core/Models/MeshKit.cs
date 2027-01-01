@@ -6,7 +6,7 @@ namespace BukSim.Core
     /// <summary>Матеріали моделей. У Unity кожен стає окремим Material.</summary>
     public enum Mat
     {
-        Camo, PlainGreen, Metal, Rubber, DarkMetal, Radome, MissileBody, Glass, Jet, JetDark, Drone, White,
+        Camo, CamoUpper, PlainGreen, Metal, Rubber, DarkMetal, Radome, MissileBody, Glass, Jet, JetDark, Drone, White,
         Concrete, Panels, Brick, Roof, Stripes, Canvas, Wood, Soil, Lamp, CabinPaint, CabinDark, Cable, ConsoleWall, ConsoleDesk, Foliage, Blade
     }
 
@@ -123,6 +123,33 @@ namespace BukSim.Core
                 for (int i = 0; i < n; i++) Vert(new Vec3(x, zy[i * 2 + 1], zy[i * 2]), nn, zy[i * 2], zy[i * 2 + 1]);
                 for (int i = 1; i + 1 < n; i++) Tri(s, s + i, s + i + 1);
             }
+        }
+
+        /// <summary>Опукле скло екрана. UV (0,0) у лівому верхньому куті.</summary>
+        public void GlassPane(double w, double h, double lift, double bulge, int n)
+        {
+            int s = M.Pos.Count;
+            for (int j = 0; j <= n; j++)
+                for (int i = 0; i <= n; i++)
+                {
+                    double u = i / (double)n, v = j / (double)n, a = u * 2 - 1, b = v * 2 - 1;
+                    Vert(new Vec3(a * w, -b * h, lift + bulge * (1 - a * a) * (1 - b * b)), new Vec3(a * 0.14, -b * 0.14, 1), u, v);
+                }
+            for (int j = 0; j < n; j++) for (int i = 0; i < n; i++) { int q = s + j * (n + 1) + i; Tri(q, q + 1, q + n + 2); Tri(q, q + n + 2, q + n + 1); }
+        }
+
+        /// <summary>Сітка точок зі спільними згладженими нормалями: вали, насипи.</summary>
+        public void Grid(int nu, int nv, Func<int, int, Vec3> at, double uvU, double uvV)
+        {
+            int s = M.Pos.Count;
+            for (int j = 0; j <= nv; j++)
+                for (int i = 0; i <= nu; i++)
+                {
+                    Vec3 du = at(Math.Min(i + 1, nu), j) - at(Math.Max(i - 1, 0), j), dv = at(i, Math.Min(j + 1, nv)) - at(i, Math.Max(j - 1, 0));
+                    Vec3 n = Vec3.Cross(du, dv); if (n.y < 0) n = -n;
+                    Vert(at(i, j), n.SqrMagnitude > 1e-12 ? n : Vec3.Up, i * uvU / nu, j * uvV / nv);
+                }
+            for (int j = 0; j < nv; j++) for (int i = 0; i < nu; i++) { int b = s + j * (nu + 1) + i; Tri(b, b + 1, b + nu + 2); Tri(b, b + nu + 2, b + nu + 1); }
         }
 
         /// <summary>Тіло обертання навколо осі z: пари (z, радіус). Різкі злами робляться повтором точки.</summary>

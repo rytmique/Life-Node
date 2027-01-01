@@ -1,0 +1,15 @@
+{
+    "name": "BukSim.Editor",
+    "rootNamespace": "BukSim.EditorTools",
+    "references": [
+        "BukSim.Core",
+        "BukSim.Game"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "autoReferenced": true,
+    "noEngineReferences": false
+}

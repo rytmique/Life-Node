@@ -90,7 +90,7 @@ namespace BukSim.Core
         public static MeshData Tree(int seed)
         {
             var r = new Rng((ulong)seed * 31 + 5); var k = new MeshKit();
-            double h = r.Range(8, 12), cw = h * r.Range(0.5, 0.68);
+            double h = r.Range(8, 12), cw = h * r.Range(0.56, 0.8);
             k.Use(Mat.Wood); k.Cyl(0, -0.3, 0, r.Gauss(0.15), h * 0.55, r.Gauss(0.15), 0.2, 0.08, 7);
             k.Use(Mat.Foliage);
             for (int i = 0; i < 3; i++)

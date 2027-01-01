@@ -144,13 +144,8 @@ namespace BukSim.Core
         /// <summary>Скло екрана, трохи опукле. UV: (0,0) у лівому верхньому куті.</summary>
         public static MeshData ScreenGlass(ConsoleControl c)
         {
-            var k = new MeshKit().Use(Mat.Glass); double w = c.W * 0.0005, h = c.H * 0.0005; const int n = 10;
-            Vec3 P(double u, double v) { double a = u * 2 - 1, b = v * 2 - 1; return new Vec3(a * w, -b * h, 0.004 + 0.012 * (1 - a * a) * (1 - b * b)); }
-            for (int i = 0; i < n; i++) for (int j = 0; j < n; j++)
-            {
-                double u = i / (double)n, v = j / (double)n, d = 1.0 / n; var nn = new Vec3((u + d / 2 - 0.5) * 0.25, -(v + d / 2 - 0.5) * 0.25, 1).Normalized;
-                k.Quad(P(u, v), P(u + d, v), P(u + d, v + d), P(u, v + d), nn, u, v, u + d, v + d);
-            }
+            var k = new MeshKit().Use(Mat.Glass); double w = c.W * 0.0005, h = c.H * 0.0005;
+            k.GlassPane(w, h, 0.004, 0.012, 14);
             return k.M;
         }
 

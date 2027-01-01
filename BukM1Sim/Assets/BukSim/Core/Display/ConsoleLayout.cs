@@ -188,8 +188,15 @@ namespace BukSim.Core
                 c.Ink(0xFFFFFF, 0.25).Glow(x + CapW / 2, y + CapH * 0.3, 110, 40);
                 // літери стискаються на комірці так, щоб на самій кнопці були нормальні
                 double size = System.Math.Min(58, 218 / font.Width(b[i].Label, 1) * System.Math.Min(1, aspect / 1.5));
-                if (b[i].Label.Length == 1) size = 84;
-                c.Ink(0x161816).Text(font, b[i].Label, x + CapW / 2, y + CapH / 2 - size * 0.62, size, Align.Center);
+                c.Ink(0x161816);
+                if (b[i].Label.Length == 1)
+                {
+                    // стрілок у шрифті нема, малюємо трикутник
+                    double s = b[i].Id == "left" ? -1 : 1, mx = x + CapW / 2, my = y + CapH / 2;
+                    c.Polygon(mx + s * 44, my, mx - s * 34, my - 34, mx - s * 34, my + 34);
+                    continue;
+                }
+                c.Text(font, b[i].Label, x + CapW / 2, y + CapH / 2 - size * 0.62, size, Align.Center);
             }
             return c;
         }

@@ -50,7 +50,7 @@ Shader "BukSim/Lit"
             c *= 1 + (mid.r - 0.5) * 0.35 * _Wear + (fine.b - 0.5) * 0.22 * _Wear;
             float scratch = smoothstep(0.66, 0.74, fine.g * 0.6 + mid.b * 0.4) * _Wear;
             c = lerp(c, c * 1.5 + 0.03, scratch * 0.5);
-            float3 dust = float3(0.33, 0.28, 0.2);
+            float3 dust = float3(0.19, 0.155, 0.11);
             float mud = _Mud * saturate(smoothstep(1.5, 0.15, posOS.y + (mid.r - 0.5) * 1.5) * 0.95 + saturate(nrmWS.y) * 0.22 * mid.g);
             c = lerp(c, dust * (0.6 + 0.5 * fine.g), mud);
 

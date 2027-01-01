@@ -1,0 +1,14 @@
+{
+    "name": "BukSim.Game",
+    "rootNamespace": "BukSim.Game",
+    "references": [
+        "BukSim.Core",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Universal.Runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "autoReferenced": true,
+    "noEngineReferences": false
+}

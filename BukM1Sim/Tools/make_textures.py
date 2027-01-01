@@ -102,20 +102,20 @@ def grounds():
 def tree(r, size):
     """Крона з тисяч мазків листя у кількох кулях, гілки тягнуться до кожної. Світло зліва зверху."""
     W = size; im = Image.new("RGBA", (W, W), (40, 52, 28, 0)); d = ImageDraw.Draw(im)
-    balls = [(0.5 + r.normal(0, 0.03), 0.34, 0.27)]
-    for i in range(13): a = i * 2.4 + r.normal(0, 0.3); q = r.uniform(0.12, 0.27); balls.append((0.5 + np.cos(a) * q, 0.4 + np.sin(a) * q * 1.05, r.uniform(0.1, 0.17)))
+    balls = []
+    for i in range(30): a = i * 2.4 + r.normal(0, 0.4); q = 0.33 * np.sqrt(r.random()); balls.append((0.5 + np.cos(a) * q * 1.12, 0.41 + np.sin(a) * q, r.uniform(0.055, 0.125)))
     fx, fy = W * 0.5, W * 0.72
     d.line([W * 0.5, W * 0.99, fx, fy], fill=(70, 60, 46, 255), width=int(W * 0.03))
     for x, y, q in balls:
         mx, my = (fx + x * W) / 2 + r.normal(0, W * 0.02), (fy + y * W) / 2 - W * 0.02; d.line([fx, fy, mx, my, x * W, y * W], fill=(62, 53, 40, 255), width=int(W * 0.011), joint="curve")
     order = []
-    for x, y, q in balls:
-        for _ in range(int(21000 * q)):
+    for x, y, q in sorted(balls, key=lambda b: -b[1]):
+        for _ in range(int(150000 * q * q)):
             a, k = r.uniform(0, 6.283), np.sqrt(r.random()) * (1 + abs(r.normal(0, 0.09))); order.append((x + np.cos(a) * q * k, y + np.sin(a) * q * k * 0.9, np.cos(a) * k, np.sin(a) * k))
-    r.shuffle(order)
+    # кулі лягають одна на одну від нижніх до верхніх, тому між ними лишаються тіні
     for i, (x, y, u, v) in enumerate(order):
         if not (0.015 < x < 0.985 and 0.015 < y < 0.9): continue
-        lit = np.clip(0.62 - v * 0.26 - u * 0.15 + (0.42 - y) * 0.42 + i / len(order) * 0.26 + r.normal(0, 0.1), 0.24, 1.3); q = W * r.uniform(0.004, 0.0085); a = r.uniform(0, 3.14); x *= W; y *= W
+        lit = np.clip(0.58 - v * 0.5 - u * 0.22 + (0.42 - y) * 0.5 + r.normal(0, 0.11), 0.13, 1.35); q = W * r.uniform(0.004, 0.0085); a = r.uniform(0, 3.14); x *= W; y *= W
         d.polygon([(x + np.cos(a) * q, y + np.sin(a) * q), (x - np.sin(a) * q * 0.55, y + np.cos(a) * q * 0.55), (x - np.cos(a) * q, y - np.sin(a) * q), (x + np.sin(a) * q * 0.55, y - np.cos(a) * q * 0.55)], fill=(int(84 * lit), int(98 * lit), int(50 * lit), 255))
     return im
 
@@ -127,8 +127,8 @@ def sprites():
     w = nd.gaussian_filter(al, 6) + 1e-4; rgb = np.dstack([nd.gaussian_filter(a[..., c] * al, 6) / w for c in range(3)]); rgb = np.where(al[..., None] > 0.5, a[..., :3], rgb)
     save("trees.png", np.dstack([rgb, al]), "RGBA")
     g = Image.new("RGBA", (1024, 512), (96, 104, 56, 0)); d = ImageDraw.Draw(g)
-    for i in range(520):
-        x = r.normal(512, 210); h = r.uniform(120, 480) * np.exp(-((x - 512) / 420) ** 2); b = r.normal(0, 60); v = r.uniform(0.6, 1.3); c = tuple(int(q * v) for q in ((132, 130, 70) if r.random() < 0.45 else (92, 110, 52))) + (255,)
+    for i in range(900):
+        x = r.uniform(-20, 1044); h = r.uniform(90, 330) * (1 + 0.45 * (r.random() < 0.12)); b = r.normal(0, 55); v = r.uniform(0.6, 1.3); c = tuple(int(q * v) for q in ((132, 130, 70) if r.random() < 0.45 else (92, 110, 52))) + (255,)
         pts = [(x + b * t * t, 512 - h * t) for t in np.linspace(0, 1, 9)]; d.line(pts, fill=c, width=int(r.integers(2, 5)))
     save("grass_blades.png", np.asarray(g, np.float32) / 255, "RGBA")
     # клуби диму: атлас 2x2, у каналах світло зліва / зверху / щільність ядра, альфа = форма
@@ -137,8 +137,8 @@ def sprites():
         h = np.zeros((n, n), np.float32)
         for _ in range(60):
             rr = r.uniform(0.16, 0.4); a0 = r.uniform(0, 6.28); q = r.uniform(0, 0.78 - rr); z = rr ** 2 - (xx - np.cos(a0) * q) ** 2 - (yy - np.sin(a0) * q) ** 2; h = np.maximum(h, np.sqrt(np.maximum(z, 0)) + 0.14 * (1 - q) * (z > 0))
-        h = nd.gaussian_filter(h, 9) + (noise(n, 2.9, 40 + i, 3) - 0.5) * 0.3; fall = np.clip((1 - np.hypot(xx, yy)) * 2.2, 0, 1); al = np.clip((h - 0.1) * 2.6, 0, 1) * fall ** 1.2; al = nd.gaussian_filter(al, 3)
-        nm = normal_map(nd.gaussian_filter(h, 4), 26); y0, x0 = i // 2 * n, i % 2 * n; out[y0:y0 + n, x0:x0 + n] = np.dstack([nm[..., 0], nm[..., 1], np.clip(h * 1.5, 0, 1), al])
+        h = nd.gaussian_filter(h, 9) + (noise(n, 3.3, 40 + i, 3) - 0.5) * 0.34; fall = np.clip((1 - np.hypot(xx, yy)) * 2.2, 0, 1); al = np.clip((h - 0.1) * 2.6, 0, 1) * fall ** 1.2; al = nd.gaussian_filter(al, 3)
+        nm = normal_map(nd.gaussian_filter(h, 11), 34); y0, x0 = i // 2 * n, i % 2 * n; out[y0:y0 + n, x0:x0 + n] = np.dstack([nm[..., 0], nm[..., 1], np.clip(h * 1.5, 0, 1), al])
     save("puffs.png", out, "RGBA")
     rr = np.hypot(xx, yy); save("glow.png", np.clip(1 - rr, 0, 1) ** 2.2 * 0.75 + np.exp(-(rr / 0.09) ** 2) * 0.6, "L")
 
